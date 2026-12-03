@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Make the Python 3.15 CI jobs blocking and add the 3.15 classifier. Django 6.1 now lists Python 3.15, so the combination our tests cover is one Django supports, which is what the classifier promises.
 - Show commits that touch nothing in `src/` in `just release-check` as a second group, instead of hiding them. Tooling, CI and documentation changes belong in the release notes too, and the old output read as a complete list while being a filtered one.
 - Fail `just build` when `uv.lock` does not name the version in `pyproject.toml`, and add `just relock` to fix it. `uv sync --frozen` does not check the project's own version, so a stale lock passed every packaging check.
 
