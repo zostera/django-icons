@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Breaking:** Raise the Python floor from 3.11 to 3.11.5. soupsieve 4, which carries the fix for four denial-of-service advisories, requires 3.11.5, so a floor of 3.11 forced the resolver to keep a vulnerable soupsieve on 3.11.0 through 3.11.4. Those four patch releases are from 2022 and 2023 and were never covered by our tests, which have only ever run the newest 3.11.
 - Show commits that touch nothing in `src/` in `just release-check` as a second group, instead of hiding them. Tooling, CI and documentation changes belong in the release notes too, and the old output read as a complete list while being a filtered one.
 - Fail `just build` when `uv.lock` does not name the version in `pyproject.toml`, and add `just relock` to fix it. `uv sync --frozen` does not check the project's own version, so a stale lock passed every packaging check.
 
